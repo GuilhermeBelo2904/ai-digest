@@ -170,9 +170,8 @@ def write_rss_feed(report_md: str) -> None:
     now = datetime.now(timezone.utc)
     now_rfc = format_datetime(now)
     date_str = now.strftime("%Y-%m-%d")
-    desc_html = md_to_simple_html(report_md)
-
-    guid = f"digest-{date_str}-{now.strftime('%H%M')}"
+    run_id = now.strftime("%Y-%m-%d-%H%M%S")
+    desc_html = md_to_simple_html(report_md).replace("]]>", "]]]]><![CDATA[>")
 
     xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
@@ -181,9 +180,9 @@ def write_rss_feed(report_md: str) -> None:
     <link>{html.escape(SITE_URL)}</link>
     <description>Resumo diário curado com Gemini</description>
     <item>
-      <title>Digest {date_str}</title>
+      <title>Digest {run_id}</title>
       <link>{html.escape(SITE_URL)}</link>
-      <guid isPermaLink="false">{guid}</guid>
+      <guid isPermaLink="false">digest-{run_id}</guid>
       <pubDate>{now_rfc}</pubDate>
       <description><![CDATA[{desc_html}]]></description>
     </item>
@@ -191,6 +190,7 @@ def write_rss_feed(report_md: str) -> None:
 </rss>
 """
     RSS_PATH.write_text(xml_content, encoding="utf-8")
+
 
 def trim_at_line(text: str, limit: int = 1950) -> str:
     if len(text) <= limit:
