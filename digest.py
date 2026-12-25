@@ -196,6 +196,20 @@ def trim_at_line(text: str, limit: int = 1950) -> str:
     cut = text.rfind("\n", 0, limit)
     return text[:cut] if cut > 0 else text[:limit]
 
+def summarize_discord_tldr(master_report: str) -> str:
+    client = genai.Client()
+    prompt = (
+        "Faz um TL;DR para o Discord (máximo 1500 caracteres, em português, Markdown simples, "
+        "sem JSON, numa única mensagem) a partir deste resumo diário. "
+        "Inclui 1-2 bullets curtos por secção presente e apenas o link principal de cada destaque.\n\n"
+        + master_report[:12000]
+    )
+    interaction = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input=prompt,
+    )
+    return (interaction.output_text or "").strip()
+
 def main() -> None:
     config = yaml.safe_load(Path("sources.yml").read_text(encoding="utf-8"))
     items = collect_items(config)
@@ -209,9 +223,10 @@ def main() -> None:
 
     webhook = os.environ.get("WEBHOOK_URL")
     if webhook and report:
+        discord_msg = summarize_discord_tldr(report) or report[:1950]
         requests.post(
             webhook,
-            json={"content": trim_at_line(report, 1950), "flags": 4},
+            json={"content": discord_msg[:1950], "flags": 4},
             timeout=20,
         ).raise_for_status()
 
