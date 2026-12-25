@@ -99,11 +99,11 @@ def summarize_with_gemini(items: list[dict], sections: list[str]) -> str:
         "Para cada item relevante, resume em 1-2 linhas o que mudou e porque importa, mantendo o link original. "
         "Não inventes factos fora do JSON.\n\nITENS:\n" + payload
     )
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
+    interaction = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input=prompt,
     )
-    return response.text or ""
+    return (interaction.output_text or "").strip()
 
 
 def write_rss_feed(report_md: str) -> None:
