@@ -8,10 +8,44 @@
       <title>Digest 2026-12-25</title>
       <link>https://GuilhermeBelo2904.github.io/ai-digest/</link>
       <guid isPermaLink="false">digest-2026-12-25</guid>
-      <pubDate>Fri, 25 Dec 2026 22:57:35 +0000</pubDate>
-      <description><![CDATA[<h3>Notícias Gerais &amp; Ecossistema</h3>
+      <pubDate>Fri, 25 Dec 2026 23:04:21 +0000</pubDate>
+      <description><![CDATA[<h3>Investigação (CV, 3D &amp; AI)</h3>
 <ul>
-<li><strong>IEEE Commemorates 150 Years of the Telephone</strong> — Artigo comemorativo do IEEE sobre os 150 anos do telefone. <a href="https://spectrum.ieee.org/ieee-150-years-telephone">Link</a></li>
+<li><strong>Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space</strong> — Benchmark para avaliar capacidades espaciais nativas de VLMs em espaços métricos através da reconstrução de cenas 3D. <a href="https://arxiv.org/abs/2612.39846">Link</a></li>
+<li><strong>TropiX: Benchmarking Cross-Scale Knowledge Distillation for Tropical Tree Species Classification</strong> — Destilação de conhecimento cross-scale para classificação de espécies de árvores tropicais usando imagens de drones. <a href="https://arxiv.org/abs/2612.40073">Link</a></li>
+<li><strong>MulGeCa: Anchoring Scattered Semantic Representations to Physical Entities</strong> — Abordagem para ancorar representações semânticas dispersas de VLMs a entidades físicas em tarefas de segmentação open-vocabulary. <a href="https://arxiv.org/abs/2612.40363">Link</a></li>
+<li><strong>SpecGS: Frequency-Spatial Support Coupled Gaussian Splatting for Memory-Efficient Large-Scale Scene Reconstruction</strong> — Gaussian Splatting acoplado em suporte frequency-spatial para reconstrução eficiente de cenas urbanas em larga escala. <a href="https://arxiv.org/abs/2612.39900">Link</a></li>
+<li><strong>PlanSight: Grounded Question Answering on Construction Drawing Sets</strong> — Novo benchmark para QA fundamentado em conjuntos de desenhos de construção multietapa. <a href="https://arxiv.org/abs/2612.39969">Link</a></li>
+</ul>
+<h3>Modelos &amp; Pesos Abertos</h3>
+<ul>
+<li><strong>Adding segmentation and text-free pointing to vLLM for Molmo 3</strong> — Integração de capacidades de segmentação e apontamento sem texto para o modelo Molmo 3 no vLLM. <a href="https://huggingface.co/blog/allenai/molmo3-vllm">Link</a></li>
+<li><strong>SmolSwarm: learning to collaborate through self-distillation</strong> — Investigação e framework de auto-destilação para colaboração em arquitecturas eficientes. <a href="https://huggingface.co/blog/smolswarm">Link</a></li>
+<li><strong>Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</strong> — Aceleração significativa do LFM3 em dispositivos edge utilizando drafters DFlash2. <a href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2">Link</a></li>
+<li><strong>Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch</strong> — Expansión e aumento de modelos de fronteira com a tecnologia Granite Switch da IBM. <a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2">Link</a></li>
+<li><strong>Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB</strong> — Open-source de três modelos leves de Text-to-Speech com tamanhos reduzidos entre 12 MB e 22 MB. <a href="https://huggingface.co/blog/phonon-small">Link</a></li>
+</ul>
+<h3>Engenharia</h3>
+<ul>
+<li><strong>What if your data analytics agent can learn in between requests?</strong> — Explicação inicial sobre agentes de análise de dados auto-melhoráveis entre requisições no ecossistema GitHub Copilot. <a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/">Link</a></li>
+<li><strong>Highlights from Git 2.98</strong> — Novidades do Git 2.98 focadas na otimização de pushes para repositórios grandes e melhorias de partilha de objetos. <a href="https://blog.github.com/open-source/git/highlights-from-git-2-98/">Link</a></li>
+<li><strong>These are the Copilot skills GitHub employees use every day</strong> — Partilha interna de automações e competências úteis implementadas com o GitHub Copilot. <a href="https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/">Link</a></li>
+<li><strong>Adding custom CodeQL queries to Code Scanning</strong> — Guia para configurar opções avançadas e adicionar queries CodeQL personalizadas ao Code Scanning. <a href="https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/">Link</a></li>
+<li><strong>How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day</strong> — Detalhes sobre a seleção dinâmica de modelos no GitHub Copilot Fusion e gestão de custos de IA. <a href="https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/">Link</a></li>
+</ul>
+<h3>Frameworks &amp; Inferência</h3>
+<ul>
+<li><strong>Inference Cooperative</strong> — Plataforma e diretrizes para cooperação em inferência distribuída de modelos. <a href="https://docs.inference.coop/">Link</a></li>
+<li><strong>tokenizers v1.0.0: Faster. Correct. Everywhere.</strong> — Lançamento da versão 1.0.0 da biblioteca de tokenização otimizada para velocidade e correção universal. <a href="https://huggingface.co/blog/tokenizers-v1-release">Link</a></li>
+<li><strong>Introducing Diffusers.js: local image, video and music generation in your browser</strong> — Execução local de pipelines de geração de imagem, vídeo e música diretamente no browser através do Diffusers.js. <a href="https://huggingface.co/blog/diffusersjs">Link</a></li>
+<li><strong>Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</strong> — Mecanismo otimizado para streaming e cópia em larga escala de dados entre o S3 e os Hugging Face Buckets. <a href="https://huggingface.co/blog/hf-s3ream">Link</a></li>
+</ul>
+<h3>Notícias Gerais &amp; Ecossistema</h3>
+<ul>
+<li><strong>Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness</strong> — Análise aprofundada sobre o estado atual do ecossistema de avaliação de IA, focando em especialização e acessibilidade. <a href="https://huggingface.co/blog/mapping-evaluation-ecosystem">Link</a></li>
+<li><strong>GitHub availability report: November 2026</strong> — Relatório mensal de disponibilidade e incidentes de desempenho nos serviços da plataforma GitHub. <a href="https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/">Link</a></li>
+<li><strong>Freenet 1.0</strong> — Lançamento da versão 1.0 da rede descentralizada e resistente à censura Freenet. <a href="https://freenet.org/about/news/freenet-1-0/">Link</a></li>
+<li><strong>I Built a Ruby Compiler</strong> — Relato técnico sobre a construção de um compilador para a linguagem Ruby. <a href="https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/">Link</a></li>
 </ul>]]></description>
     </item>
   </channel>
