@@ -190,26 +190,6 @@ def write_rss_feed(report_md: str) -> None:
 """
     RSS_PATH.write_text(xml_content, encoding="utf-8")
 
-def send_discord_chunks(webhook_url: str, text: str, limit: int = 1850) -> None:
-    chunks = []
-    current = ""
-    for line in text.splitlines(keepends=True):
-        if len(current) + len(line) > limit:
-            if current:
-                chunks.append(current)
-            current = line
-        else:
-            current += line
-    if current:
-        chunks.append(current)
-
-    for chunk in chunks[:4]:  # teto de segurança para não spammar o canal
-        requests.post(
-            webhook_url,
-            json={"content": chunk, "flags": 4},
-            timeout=20,
-        ).raise_for_status()
-
 
 def main() -> None:
     config = yaml.safe_load(Path("sources.yml").read_text(encoding="utf-8"))
@@ -223,8 +203,8 @@ def main() -> None:
     write_rss_feed(report)
 
     webhook = os.environ.get("WEBHOOK_URL")
-    if webhook and report:
-        send_discord_chunks(webhook, report)
+    if webhook:
+        requests.post(webhook, json={"content": report[:1900]}, timeout=20).raise_for_status()
 
 
 if __name__ == "__main__":
