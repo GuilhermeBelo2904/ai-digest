@@ -203,8 +203,12 @@ def main() -> None:
     write_rss_feed(report)
 
     webhook = os.environ.get("WEBHOOK_URL")
-    if webhook:
-        requests.post(webhook, json={"content": report[:1900]}, timeout=20).raise_for_status()
+    if webhook and report:
+        requests.post(
+            webhook,
+            json={"content": report[:1950], "flags": 4},
+            timeout=20,
+        ).raise_for_status()
 
 
 if __name__ == "__main__":
