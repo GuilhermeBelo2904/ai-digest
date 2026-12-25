@@ -96,14 +96,73 @@ def summarize_with_gemini(items: list[dict], sections: list[str]) -> str:
     prompt = (
         "És curador técnico para um estudante de MEI (NOVA FCT), especialização em AI "
         f"e minor em Computer Vision. Produz um resumo diário em português com estas secções: {sections_txt}. "
-        "Para cada item relevante, resume em 1-2 linhas o que mudou e porque importa, mantendo o link original. "
-        "Não inventes factos fora do JSON.\n\nITENS:\n" + payload
+        "RESPONDE ESTRITAMENTE EM MARKDOWN (NUNCA JSON, NUNCA ```json). "
+        "Usa títulos com ### e itens com '- **Título** — resumo curto. [Link](URL)'. "
+        "Se um item não tiver URL válido, omite o link. Não inventes factos fora do JSON.\n\nITENS:\n"
+        + payload
     )
     interaction = client.interactions.create(
         model="gemini-3.5-flash-lite",
         input=prompt,
     )
-    return (interaction.output_text or "").strip()
+    text = (interaction.output_text or "").strip()
+    # Salvaguarda: remove cercas ```markdown ou ```json se aparecerem
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].startswith("```"):
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+    return text
+
+
+
+import html
+import re
+
+
+def md_to_simple_html(md_text: str) -> str:
+    lines = md_text.splitlines()
+    out = []
+    in_list = False
+
+    for line in lines:
+        s = line.strip()
+        if not s:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            continue
+
+        if s.startswith("### "):
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<h3>{html.escape(s[4:])}</h3>")
+        elif s.startswith(("- ", "• ", "* ")):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            item_html = html.escape(s[2:])
+            item_html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", item_html)
+            item_html = re.sub(
+                r"\[([^\]]+)\]\((https?://[^\s)]+)\)",
+                r'<a href="\2">\1</a>',
+                item_html,
+            )
+            out.append(f"<li>{item_html}</li>")
+        else:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            p_html = html.escape(s)
+            p_html = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", p_html)
+            out.append(f"<p>{p_html}</p>")
+
+    if in_list:
+        out.append("</ul>")
+    return "\n".join(out)
 
 
 def write_rss_feed(report_md: str) -> None:
@@ -111,21 +170,45 @@ def write_rss_feed(report_md: str) -> None:
     now = datetime.now(timezone.utc)
     now_rfc = format_datetime(now)
     date_str = now.strftime("%Y-%m-%d")
+    desc_html = md_to_simple_html(report_md)
 
-    rss = ET.Element("rss", version="2.0")
-    channel = ET.SubElement(rss, "channel")
-    ET.SubElement(channel, "title").text = "MEI AI & CV Daily Digest"
-    ET.SubElement(channel, "link").text = SITE_URL
-    ET.SubElement(channel, "description").text = "Resumo diário curado com Gemini"
+    xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>MEI AI &amp; CV Daily Digest</title>
+    <link>{html.escape(SITE_URL)}</link>
+    <description>Resumo diário curado com Gemini</description>
+    <item>
+      <title>Digest {date_str}</title>
+      <link>{html.escape(SITE_URL)}</link>
+      <guid isPermaLink="false">digest-{date_str}</guid>
+      <pubDate>{now_rfc}</pubDate>
+      <description><![CDATA[{desc_html}]]></description>
+    </item>
+  </channel>
+</rss>
+"""
+    RSS_PATH.write_text(xml_content, encoding="utf-8")
 
-    item = ET.SubElement(channel, "item")
-    ET.SubElement(item, "title").text = f"Digest {date_str}"
-    ET.SubElement(item, "link").text = SITE_URL
-    ET.SubElement(item, "guid", isPermaLink="false").text = f"digest-{date_str}"
-    ET.SubElement(item, "pubDate").text = now_rfc
-    ET.SubElement(item, "description").text = report_md
+def send_discord_chunks(webhook_url: str, text: str, limit: int = 1850) -> None:
+    chunks = []
+    current = ""
+    for line in text.splitlines(keepends=True):
+        if len(current) + len(line) > limit:
+            if current:
+                chunks.append(current)
+            current = line
+        else:
+            current += line
+    if current:
+        chunks.append(current)
 
-    ET.ElementTree(rss).write(RSS_PATH, encoding="utf-8", xml_declaration=True)
+    for chunk in chunks[:4]:  # teto de segurança para não spammar o canal
+        requests.post(
+            webhook_url,
+            json={"content": chunk, "flags": 4},
+            timeout=20,
+        ).raise_for_status()
 
 
 def main() -> None:
@@ -140,8 +223,8 @@ def main() -> None:
     write_rss_feed(report)
 
     webhook = os.environ.get("WEBHOOK_URL")
-    if webhook:
-        requests.post(webhook, json={"content": report[:1900]}, timeout=20).raise_for_status()
+    if webhook and report:
+        send_discord_chunks(webhook, report)
 
 
 if __name__ == "__main__":
