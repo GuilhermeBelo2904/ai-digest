@@ -190,6 +190,11 @@ def write_rss_feed(report_md: str) -> None:
 """
     RSS_PATH.write_text(xml_content, encoding="utf-8")
 
+def trim_at_line(text: str, limit: int = 1950) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text.rfind("\n", 0, limit)
+    return text[:cut] if cut > 0 else text[:limit]
 
 def main() -> None:
     config = yaml.safe_load(Path("sources.yml").read_text(encoding="utf-8"))
@@ -206,7 +211,7 @@ def main() -> None:
     if webhook and report:
         requests.post(
             webhook,
-            json={"content": report[:1950], "flags": 4},
+            json={"content": trim_at_line(report, 1950), "flags": 4},
             timeout=20,
         ).raise_for_status()
 
