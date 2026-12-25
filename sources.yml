@@ -1,0 +1,95 @@
+settings:
+  language: pt
+  max_items_per_feed_default: 20
+  max_total_items_to_llm: 80
+  # Em feeds de investigação de alto volume, aplica pré-filtro por keywords antes do Gemini
+  strict_keyword_filter_categories:
+    - research
+
+feeds:
+  research:
+    - name: arXiv cs.CV (Computer Vision)
+      url: https://rss.arxiv.org/rss/cs.CV #
+      weight: 1.5
+      max_items: 40
+    - name: arXiv cs.AI (Artificial Intelligence)
+      url: https://rss.arxiv.org/rss/cs.AI #
+      weight: 1.2
+      max_items: 30
+    - name: arXiv cs.LG (Machine Learning)
+      url: https://rss.arxiv.org/rss/cs.LG #
+      weight: 1.1
+      max_items: 30
+
+  models_and_engineering:
+    - name: Hugging Face Blog
+      url: https://huggingface.co/blog/feed.xml #
+      weight: 1.4
+      max_items: 15
+    - name: GitHub Blog - AI & ML
+      url: https://github.blog/ai-and-ml/feed #
+      weight: 1.1
+      max_items: 15
+
+  tools_and_infra:
+    # Adiciona aqui feeds Atom/RSS oficiais de frameworks/releases que validares com feedparser
+    # Ex.: releases de repositórios no GitHub (https://github.com/<org>/<repo>/releases.atom)
+    - name: Hacker News (RSS)
+      url: https://news.ycombinator.com/rss
+      weight: 0.9
+      max_items: 25
+
+  general_news:
+    # Mantém poucas fontes gerais para não diluir o sinal de CV/AI
+    - name: MIT News - AI (valida feed antes de ativar)
+      url: https://news.mit.edu/topic/artificial-intelligence2/feed
+      weight: 0.8
+      max_items: 10
+      enabled: false
+
+keywords_boost:
+  # Minor em Computer Vision
+  - computer vision
+  - 3d reconstruction
+  - gaussian splatting
+  - nerf
+  - slam
+  - visual odometry
+  - object detection
+  - segmentation
+  - depth estimation
+  - video understanding
+  - optical flow
+  # Especialização em AI & Multimodal
+  - vlm
+  - vision-language
+  - multimodal
+  - diffusion
+  - flow matching
+  - world model
+  - embodied
+  - robotics
+  # Engenharia, treino e inferência
+  - quantization
+  - distillation
+  - tensorrt
+  - onnx
+  - vllm
+  - edge
+  - embedded
+  - benchmark
+  - dataset
+  - open weights
+
+exclude_keywords:
+  # Opcional: reduz ruído fora do foco técnico (usa com cuidado para não cortar artigos úteis)
+  - sponsored
+  - webinar
+  - cookie policy
+  - job opening
+
+digest_sections:
+  - Investigação (CV, 3D & AI)
+  - Modelos & Pesos Abertos
+  - Engenharia, Frameworks & Inferência
+  - Notícias Gerais & Ecossistema
