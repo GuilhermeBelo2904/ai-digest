@@ -172,6 +172,8 @@ def write_rss_feed(report_md: str) -> None:
     date_str = now.strftime("%Y-%m-%d")
     desc_html = md_to_simple_html(report_md)
 
+    guid = f"digest-{date_str}-{now.strftime('%H%M')}"
+
     xml_content = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
@@ -181,7 +183,7 @@ def write_rss_feed(report_md: str) -> None:
     <item>
       <title>Digest {date_str}</title>
       <link>{html.escape(SITE_URL)}</link>
-      <guid isPermaLink="false">digest-{date_str}</guid>
+      <guid isPermaLink="false">{guid}</guid>
       <pubDate>{now_rfc}</pubDate>
       <description><![CDATA[{desc_html}]]></description>
     </item>
