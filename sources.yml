@@ -40,12 +40,23 @@ feeds:
       max_items: 25
 
   general_news:
-    # Mantém poucas fontes gerais para não diluir o sinal de CV/AI
-    - name: MIT News - AI (valida feed antes de ativar)
+    - name: The Verge - AI
+      url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+      weight: 1.0
+      max_items: 15
+    - name: TechCrunch - AI
+      url: https://techcrunch.com/category/artificial-intelligence/feed/
+      weight: 1.0
+      max_items: 15
+    - name: Ars Technica - AI
+      url: https://arstechnica.com/tag/ai/feed/
+      weight: 0.9
+      max_items: 15
+    - name: MIT News - AI
       url: https://news.mit.edu/topic/artificial-intelligence2/feed
-      weight: 0.8
+      weight: 0.9
       max_items: 10
-      enabled: false
+
 
 keywords_boost:
   # Minor em Computer Vision
@@ -80,6 +91,18 @@ keywords_boost:
   - benchmark
   - dataset
   - open weights
+  # Polémicas, segurança e ecossistema
+  - anthropic
+  - openai
+  - safety
+  - alignment
+  - consciousness
+  - sentient
+  - regulation
+  - lawsuit
+  - copyright
+  - leaked
+
 
 exclude_keywords:
   # Opcional: reduz ruído fora do foco técnico (usa com cuidado para não cortar artigos úteis)
