@@ -139,6 +139,14 @@ def summarize_category_html(client: genai.Client, category_label: str, items: li
         input=prompt,
     )
     text = (interaction.output_text or "").strip()
+    # Converte *italico* solto para <em>italico</em>
+    text = re.sub(r"\*([^*\n]+)\*", r"<em>\1</em>", text)
+    # Salvaguarda se o modelo esquecer de fechar o <a href="..."> antes de </p>
+    text = re.sub(
+        r'<p><a href="([^"]+)</p>',
+        r'<p><a href="\1">Ler fonte completa</a></p>',
+        text,
+    )
     if text.startswith("```"):
         lines = text.splitlines()
         if lines and lines[0].startswith("```"):
