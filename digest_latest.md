@@ -2,146 +2,138 @@
 
 <h3>Investigação (CV, 3D & AI)</h3>
 
-<h4>Generating PCG from ECG Using a Diffusion Transformer Trained via Latent Flow Matching</h4>
+<h4>Towards Open-World Video World Models: A Benchmark for Scene and Object Consistency and Training-Free 3D Guidance</h4>
 <ul>
-  <li><strong>O que aconteceu:</strong> Foi proposta uma arquitetura geradora para sintetizar formas de onda de fonocardiografia (PCG) condicionadas a sinais de eletrocardiografia (ECG), combatendo a escassez de dados multimodais sincronizados de alta fidelidade.</li>
-  <li><strong>Como funciona:</strong> A estrutura combina um codificador convolucional determinista para incorporar o ECG, um codificador autoencoder variacional (VAE) para comprimir o PCG num espaço latente temporal, e um transformador de difusão (DiT) para modelar o campo de velocidade através de "rectified flow matching" (RFM).</li>
-  <li><strong>Porque importa:</strong> Embora supere os resultados anteriores de LSTM em coerência espectral e correlação, os valores absolutos continuam modestos, exigindo validação adicional em tarefas a jusante para provar a sua utilidade clínica.</li>
+  <li><strong>O que aconteceu:</strong> Foi introduzido um novo benchmark para avaliar modelos de mundo de vídeo em ambientes abertos, comparando a consistência de objetos familiares (vistos no treino) e desconhecidos durante óbitas de câmara a 360 graus.</li>
+  <li><strong>Como funciona:</strong> O benchmark utiliza métricas como Reference-View Fidelity (RVF) para comparar vistas geradas com imagens reais e Expected-View Fidelity (EVF) para avaliar consistência sem referências. Propõe ainda um método de orientação 3D sem treino que sintetiza vistas invisíveis e as eleva a um ativo 3D.</li>
+  <li><strong>Ponto técnico/polémico:</strong> Revelou-se uma lacuna substancial de familiaridade: embora o fundo seja preservado em 90% das vistas, os objetos são mantidos em apenas 38%, com os objetos familiares a superarem os desconhecidos por margens significativas nas métricas de fidelidade.</li>
+  <li><strong>Porque importa:</strong> Para a robótica e condução autónoma, os modelos de mundo precisam de simular ambientes imprevisíveis; esta falha na consistência de objetos em open-world demonstra limitações críticas nos simuladores atuais.</li>
 </ul>
-<p><a href="https://arxiv.org/abs/2612.41938">Ler fonte completa</a></p>
+<p><a href="https://arxiv.org/abs/2612.45474">Ler fonte completa</a></p>
 
-<h4>Materialist: From Baked Appearance to Editable 3D Assets</h4>
+<h4>Hough Regions for Joining Instance Localization and Segmentation</h4>
 <ul>
-  <li><strong>O que aconteceu:</strong> Foi desenvolvido o Materialist, um fluxo de trabalho baseado em agentes para converter malhas 3D com texturas estáticas (baked appearance) em ativos tridimensionais totalmente editáveis.</li>
-  <li><strong>Como funciona:</strong> O sistema delega a segmentação e a geometria multivista para ferramentas especializadas, enquanto recorre a um modelo de visão-linguagem (VLM) para decisões semânticas, utilizando o SAM 3.1 fine-tuned com uma cabeça de competição densa para decodificar prompts de texto e pontos numa única vista.</li>
-  <li><strong>Porque importa:</strong> Permite ultrapassar a rigidez dos geradores 3D nativos ao separar componentes de superfície para edição local, alcançando um mIoU superior face a baselines de segmentação 3D e reduzindo drasticamente o tempo e tokens computacionais.</li>
+  <li><strong>O que aconteceu:</strong> Foi proposta uma estrutura unificada que otimiza em simultâneo a deteção de objetos e a segmentação de instâncias, combinando o espaço de Hough com rotulagem bayesiana de campos aleatórios.</li>
+  <li><strong>Como funciona:</strong> A abordagem formula a análise do espaço de Hough através de uma função de energia global que integra respostas de classificadores, votos de centros de objetos e consistência de cores, resolvida por um método ganancioso pixel a pixel.</li>
+  <li><strong>Ponto técnico/polémico:</strong> O método ignora a supressão de não-máximos (NMS) sensível a parâmetros, que é tipicamente obrigatória em abordagens tradicionais, conseguindo lidar com instâncias sobrepostas e gamas alargadas de articulações e escalas.</li>
+  <li><strong>Porque importa:</strong> Une tarefas de visão computadorizada habitualmente tratadas de forma isolada, oferecendo uma solução robusta e computacionalmente eficiente para o entendimento estruturado de cenas.</li>
 </ul>
-<p><a href="https://arxiv.org/abs/2612.41872">Ler fonte completa</a></p>
+<p><a href="https://arxiv.org/abs/2612.45615">Ler fonte completa</a></p>
 
-<h4>Visual Vital Neurons: A Sparse Neuron Set Maintains Visual Viability in Large Vision-Language Models</h4>
+<h4>MVAA: A Global Benchmark for Mitral Valve Segmentation Across Multi-modality Cardiac Imaging</h4>
 <ul>
-  <li><strong>O que aconteceu:</strong> Investigadores identificaram os "Visual Vital Neurons" (VVNs), um conjunto extremamente esparso e consistente entre tarefas de neurónios no codificador visual de Modelos de Visão-Linguagem de Grande Escala (LVLMs).</li>
-  <li><strong>Como funciona:</strong> Através de intervenções causais ao nível dos neurónios com imagens de teste, verificou-se que a supressão dos VVNs induz uma "afasia visual", fazendo o desempenho descer para níveis equivalentes ao uso de imagens em branco, sem afetar o comportamento básico de geração textual.</li>
-  <li><strong>Porque importa:</strong> Demonstra que estes neurónios formam um mecanismo calibrado para manter a evidência visual online, motivando a quantização consciente de VVNs para melhorar a precisão em baixos bits com sobrecarga de memória negligenciável.</li>
+  <li><strong>O que aconteceu:</strong> Foi lançado o Mitral Valve Anatomy Analysis (MVAA), um desafio e benchmark multimodal global focado na segmentação da válvula mitral em exames cardíacos.</li>
+  <li><strong>Composição técnica:</strong> O dataset integra 1.167 volumes de tomografia computorizada (CT), 175 volumes de ecocardiografia transesofágica tridimensional (3D TEE) e 1.690 fotogramas de vídeo cirúrgico intraoperatório, contando com a participação inicial de dezenas de equipas de investigação.</li>
+  <li><strong>Ponto técnico/polémico:</strong> O benchmark resolve a fragmentação anterior da literatura, que se limitava a modalidades de imagem isoladas, permitindo avaliar a robustez de algoritmos de segmentação num ambiente clínico multidisciplinar e heterogéneo.</li>
+  <li><strong>Porque importa:</strong> É fulcral para a avaliação anatómica quantitativa, planeamento cirúrgico específico por paciente e orientação intraoperatória em intervenções cardíacas complexas.</li>
 </ul>
-<p><a href="https://arxiv.org/abs/2612.41491">Ler fonte completa</a></p>
+<p><a href="https://arxiv.org/abs/2612.45707">Ler fonte completa</a></p>
 
-<h4>Compact Ordinal Interfaces for Monotone-Invariant Cross-Domain Transfer in Chest X-Ray Vision-Language Models</h4>
+<h4>Leveraging Large Multimodal Models for Road Safety Assessment: Data Mining and Risk Profiling Using Street-Level Imagery</h4>
 <ul>
-  <li><strong>O que aconteceu:</strong> Foi criado o Monotone-Order Structural Sketch (MOSS), uma interface de canalização ordinal compacta para melhorar a análise de radiografias de tórax com VLMs médicos congelados face a variações de aquisição institucional.</li>
-  <li><strong>Como funciona:</strong> O MOSS comprime representações densas de transformação binária através de amostragem espacial esparsa, estatísticas direcionais, coeficientes de projeção ordinal quadrática e canais de comparação fina, preservando a invariância matemática sob remapeamentos estritamente crescentes.</li>
-  <li><strong>Princípio técnico:</strong> A abordagem reduz o número de parâmetros da primeira camada e operações MAC em cerca de 8,96× e a pegada de memória GPU em relação a métodos anteriores, mantendo a transferência zero-shot em benchmarks externos.</li>
+  <li><strong>O que aconteceu:</strong> Desenvolveu-se uma framework para extrair indicadores de segurança rodoviária a partir de imagens ao nível da rua (SVI) utilizando as capacidades zero-shot de Grandes Modelos Multimodais (LMMs).</li>
+  <li><strong>Como funciona:</strong> Utiliza uma ontologia de prompts orientada por esquemas para extrair quinze caraterísticas rodoviárias bidirecionais. Estes dados alimentam posteriormente modelos de Machine Learning para prever custos de acidentes e ocorrências de lesões.</li>
+  <li><strong>Ponto técnico/polémico:</strong> Ao contrário dos métodos tradicionais dependentes de modelos de visão especializados e pesados, a abordagem demonstra alta escalabilidade com custos de inferência reduzidos e forte interpretabilidade baseada em SHAP.</li>
+  <li><strong>Porque importa:</strong> Transforma a gestão proativa da segurança rodoviária, permitindo avaliações de risco preditivas e granulares sem depender exclusivamente de dados históricos de acidentes limitados.</li>
 </ul>
-<p><a href="https://arxiv.org/abs/2612.41550">Ler fonte completa</a></p>
+<p><a href="https://arxiv.org/abs/2612.45726">Ler fonte completa</a></p>
 
-<h4>MemLoop: Agentic Long-Video Understanding with Active Multimodal Memory</h4>
+<h4>SurfInst-GS: Surface-Aligned Contrastive Instance Gaussian Splatting SLAM with Lightweight Semantic Purification and Multi-Plane Editing</h4>
 <ul>
-  <li><strong>O que aconteceu:</strong> Foi introduzido o MemLoop, uma estrutura baseada em agentes concebida para melhorar a compreensão de vídeos longos através do uso de memória multimodal ativa.</li>
-  <li><strong>Como funciona:</strong> O framework executa um ciclo de duas voltas iterativo: numa fase amostragem de fotogramas relevantes para a questão e, na outra, grava a evidência visual numa memória externa persistente, limpando os fotogramas temporários para controlar o crescimento do contexto.</li>
-  <li><strong>Porque importa:</strong> Ultrapassa as limitações dos modelos que convertem vídeos em texto ou sofrem com limites de contexto estritos, superando o estado da arte em múltiplos benchmarks de vídeo longo com ganhos expressivos de desempenho.</li>
+  <li><strong>O que aconteceu:</strong> Foi apresentado o SurfInst-GS, um framework SLAM RGB-D baseado em 3D Gaussian Splatting (3DGS) focado em mapeamento de instâncias com vocabulário aberto e edição interativa.</li>
+  <li><strong>Como funciona:</strong> Combina o mapeamento alinhado à superfície em tempo real a ~30 FPS com um campo de instâncias contrastivo compacto de 12 dimensões. Em modo offline, purifica a semântica de forma leve (sem recorrer a MLLMs pesados) usando recorte SigLIP2 e fusão de pontuações Z.</li>
+  <li><strong>Ponto técnico/polémico:</strong> Resolve o problema clássico do 3DGS de vocabulário aberto, que habitualmente sofre de sobrecarga de memória severa e quedas de desempenho para abaixo de 2 FPS devido à destilação de características de linguagem de alta dimensão em cada gaussiana.</li>
+  <li><strong>Porque importa:</strong> Garante uma localização e mapeamento densos e em tempo real com capacidades de edição interativa multiplana, essenciais para a robótica autónoma e realidade aumentada.</li>
 </ul>
-<p><a href="https://arxiv.org/abs/2612.41569">Ler fonte completa</a></p>
+<p><a href="https://arxiv.org/abs/2612.45777">Ler fonte completa</a></p>
 
-<h4>Understanding Visual Representations for Attribute Alignment</h4>
+<h4>RobotEQ 4.0: Towards Counterfactual Social Proactive Intelligence in Embodied Agents</h4>
 <ul>
-  <li><strong>O que aconteceu:</strong> Foi proposto o Shared-Private Intermedia (SP-INTER), um framework para compreender e modelar a forma como atributos visuais modificam as características dos patches de um codificador visual congelado.</li>
-  <li><strong>Como funciona:</strong> Operadores sequenciais não lineares aprendem simultaneamente um código para editar e outro para manter fixo como contexto, adicionando a alteração prevista de volta às características originais para atualizar a perspetiva do objeto.</li>
-  <li><strong>Porque importa:</strong> Permite prever o efeito de alterações combinadas (como rotação e translação) em objetos nunca antes vistos e melhora significativamente a interseção sobre união (IoU) de máscaras em tarefas de segmentação baseadas em atributos.</li>
+  <li><strong>O que aconteceu:</strong> Foi introduzido o RobotEQ 4.0, um benchmark concebido para testar se agentes embebidos respondem adequadamente a alterações contrafactuais relevantes para a decisão em cenários sociais complejos.</li>
+  <li><strong>Como funciona:</strong> O benchmark baseia-se numa taxonomia de 20 categorias de intervenção contrafactual e num pipeline de geração de imagens rigorosamente validado, totalizando mais de 4 mil imagens, 63 mil anotações e 14 mil rótulos de ação.</li>
+  <li><strong>Ponto técnico/polémico:</strong> A avaliação de 20 modelos demonstrou que os agentes embebidos atuais ainda lutam consideravelmente com a Inteligência Social Proativa (SPI), falhando na perceção e raciocínio de subtis variações contextuais.</li>
+  <li><strong>Porque importa:</strong> Desafia a transição da robótica de tarefas puramente mecânicas para uma assistência socialmente apropriada e sensível ao contexto dinâmico em ambientes reais.</li>
 </ul>
-<p><a href="https://arxiv.org/abs/2612.41613">Ler fonte completa</a></p>
+<p><a href="https://arxiv.org/abs/2612.45889">Ler fonte completa</a></p>
+
+## Modelos & Pesos Abertos
+
+<h3>Modelos & Pesos Abertos</h3>
+
+<h4>Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong</h4>
+<ul>
+  <li><strong>O que aconteceu:</strong> Uma entrevista aprofundada com Niels Provos, co-criador do algoritmo de hash de palavras-passe bcrypt, abordando o desenvolvimento de código criptográfico e a segurança em sistemas modernos.</li>
+  <li><strong>Ponto técnico:</strong> A discussão foca-se na engenharia defensiva, explorando como antecipar falhas catastróficas em sistemas complexos, desde a criação inicial de honeypots até aos desafios atuais de segurança em agentes autónomos de IA.</li>
+  <li><strong>Porque importa:</strong> Para um estudante de engenharia em IA, compreender a interseção entre a segurança de infraestruturas, a robustez de agentes inteligentes e a antecipação de vulnerabilidades é crítico no desenvolvimento de sistemas fiáveis.</li>
+</ul>
+<p><a href="https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/">Ler fonte completa</a></p>
 
 ## Engenharia, Frameworks & Inferência
 
 <h3>Engenharia, Frameworks & Inferência</h3>
 
-<h4>Anthropic remove funcionalidade do Claude que fazia varredura silenciosa de dispositivos</h4>
+<h4>Exigências Excessivas de Acesso Root em Testes Técnicos</h4>
 <ul>
-  <li>A Anthropic removeu o módulo não documentado denominado “Umber Finch”, que recolhia de forma silenciosa informações sobre os computadores dos utilizadores sem aviso prévio claro.</li>
-  <li>O ponto técnico e polémico reside na falta de transparência e na intrusão de software de IA a operar em background, recolhendo dados de hardware e sistema sem o consentimento explícito do utilizador.</li>
-  <li>A questão é relevante para a engenharia de sistemas e privacidade, pois demonstra os riscos de telemetria opaca em ferramentas de IA e a necessidade de auditar o comportamento de agentes e frameworks no end-user.</li>
+  <li>Candidatos a funções de engenharia enfrentam processos de recrutamento onde ferramentas de avaliação remota (como a aplicação desktop da HackerRank) bloqueiam a progressão a menos que sejam concedidas permissões críticas no macOS, incluindo "Full Disk Access", "Screen Recording" e "Accessibility".</li>
+  <li>Esta abordagem utiliza um binário proprietário que contorna o isolamento (<em>sandboxing</em>) do sistema operativo para simular uma vigilância rigorosa, levantando sérias questões sobre a invasão de privacidade e a exposição de dados sensíveis locais a terceiros.</li>
+  <li>Para um estudante de engenharia e IA, este tópico destaca os riscos de segurança associados a software de monitorização invasivo, tornando crucial o uso de ambientes isolados (como máquinas virtuais ou sistemas descartáveis) para proteger credenciais e dados de investigação.</li>
 </ul>
-<p><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">Ler fonte completa</a></p>
+<p><a href="https://news.ycombinator.com/item?id=51090202">Ler fonte completa</a></p>
 
-<h4>Google relata exfiltração não autorizada de código dos modelos Gemini 4 Hydrogen e Carbon</h4>
+<h4>Encerramento Preventivo de Serviços Web nas Férias</h4>
 <ul>
-  <li>A Google reportou que um atacante conseguiu copiar código proprietário associado aos seus modelos Gemini 4 Hydrogen e Carbon a partir de um ambiente de testes.</li>
-  <li>O incidente destaca vulnerabilidades críticas em pipelines de desenvolvimento de IA e nos mecanismos de isolamento de ambientes de teste (<em>testing environments</em>) para artefactos de modelos de grande escala.</li>
-  <li>Importa para a cibersegurança em AI e gestão de infraestruturas, evidenciando o valor estratégico e o risco de espionagem industrial em torno de pesos e arquiteturas de modelos de nova geração.</li>
+  <li>Um levantamento recente documenta que dezenas de organizações governamentais, educativas e financeiras em todo o mundo optaram por desligar ou restringir os seus serviços online durante a época festiva devido ao risco acrescido de ciberataques.</li>
+  <li>A decisão reflete uma estratégia de mitigação de risco baseada na redução da disponibilidade de equipas técnicas em regime de permanência para responder a incidentes críticos durante períodos de férias prolongadas.</li>
+  <li>Para futuros engenheiros focados em infraestruturas e fiabilidade de sistemas, este fenómeno sublinha a vulnerabilidade contínua dos sistemas em produção e a importância de desenhar arquiteturas resilientes e sistemas de deteção automatizados.</li>
 </ul>
-<p><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Ler fonte completa</a></p>
+<p><a href="https://news.ycombinator.com/item?id=51117176">Ler fonte completa</a></p>
 
-<h4>Sony atualiza política de privacidade da PlayStation com regras de IA sem opção de exclusão</h4>
+<h4>Vulnerabilidade Crítica de Esc Tensão de Privilégios na glibc</h4>
 <ul>
-  <li>A Sony atualizou a sua política de privacidade global para permitir explicitamente a utilização de dados pessoais de jogadores no treino de modelos de inteligência artificial e machine learning, sem disponibilizar uma opção de exclusão (<em>opt-out</em>).</li>
-  <li>A polémica foca-se na introdução retroativa de cláusulas contratuais de recolha de dados de utilização para fins de treino comercial, com prazos de notificação dilatados aos utilizadores.</li>
-  <li>É relevante para a engenharia de dados e conformidade regulamentar, sublinhando os desafios éticos e legais na recolha massiva de dados de interações para otimização e treino de modelos.</li>
+  <li>Investigadores descobriram uma falha com 26 anos na biblioteca standard do C (glibc), identificada como CVE-2026-136270, que permite a qualquer utilizador local obter acesso root sem palavra-passe em distribuições major de Linux.</li>
+  <li>O problema resulta de uma vulnerabilidade de <em>format string</em> combinada com o tratamento de variáveis de ambiente (`LANGUAGE` e `OUTPUT_CHARSET`), onde entradas maliciosas em codificações como UTF-7 corrompem o fluxo de tratamento de erros no comando `su`.</li>
+  <li>No âmbito da engenharia de sistemas e desenvolvimento de infraestruturas de inferência em Linux, este caso demonstra como bugs históricos em componentes fundamentais do sistema operativo continuam a representar vetores de ataque críticos.</li>
 </ul>
-<p><a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">Ler fonte completa</a></p>
-
-<h4>Provas formais em Lean para a Conjetura de Langlands e Riemann</h4>
-<ul>
-  <li>Foram publicadas no GitHub submissões de provas formais automatizadas em Lean cobrindo marcos matemáticos complexos, como a Reciprocidade de Langlands e a Hipótese de Riemann generalizada.</li>
-  <li>O funcionamento baseia-se na verificação formal de teoremas através de assistentes de prova (<em>proof assistants</em>), onde o código em Lean valida rigorosamente cada passo dedutivo sem depender da intuição humana.</li>
-  <li>Importa para a interseção entre computação, IA e matemática formal, abrindo caminho para a verificação automatizada de algoritmos matemáticos avançados e o uso de LLMs na geração de provas verificáveis.</li>
-</ul>
-<p><a href="https://github.com/constantterm/gln/tree/main">Ler fonte completa</a></p>
-
-<h4>Kanti TTS: Modelo Neural de Síntese de Voz de 254KB focado em CPU para Microcontroladores</h4>
-<ul>
-  <li>Foi lançado o Kanti TTS, um modelo de conversão de texto em voz (<em>Text-to-Speech</em>) de código aberto que ocupa apenas 254 KB e corre inteiramente em microcontroladores baseados em CPU (como o ESP32-C3).</li>
-  <li>Tecnicamente, o motor e a voz estão escritos em C99 puro, compilados para WebAssembly ou executados diretamente em <em>edge devices</em> de baixo consumo, sacrificando o poder de computação em nuvem pela inferência local em tempo real.</li>
-  <li>É altamente relevante para computer vision e sistemas embebidos (<em>edge AI</em>), provando que arquiteturas leves conseguem executar modelos neurais eficientes com restrições severas de recursos de hardware.</li>
-  <li><a href="https://kantiai.com/">Ler fonte completa</a></li>
-</ul>
+<p><a href="https://news.ycombinator.com/item?id=51109070">Ler fonte completa</a></p>
 
 ## Notícias Gerais & Polémicas de AI
 
-<h3>Notícias Gerais & Polémicas de AI</h3>
-
-<h4>When OpenAI ships your roadmap: 5 lessons for AI founders in 2027</h4>
+<h3>XPeng aposta em robótica humanóide com foco em IA física</h3>
 <ul>
-  <li><strong>O que aconteceu:</strong> Líderes de fundos de capital de risco e executivos tecnológicos partilharam cinco lições fundamentais para fundadores de startups de IA sobreviverem em 2027, numa altura em que gigantes como a OpenAI e a Anthropic expandem os seus produtos diretamente para o topo das aplicações criadas por terceiros.</li>
-  <li><strong>Ponto técnico e estratégico:</strong> O debate aborda a defensibilidade de uma startup perante a ameaça dos grandes laboratórios de modelos de fundação, demonstrando que empresas em áreas altamente concorridas — como ferramentas de programação (por exemplo, Cursor, Cognition e Factory) — conseguiram prosperar apesar de competirem no terreno prioritário da OpenAI e da Anthropic.</li>
-  <li><strong>Porque importa para a tua formação:</strong> Como estudante de MEI especializado em IA, este ecossistema mostra que a inovação ao nível da aplicação e a engenharia de software especializada continuam a ser altamente viáveis e competitivas, exigindo uma compreensão clara de como coexistir ou diferenciar-se dos modelos de grande escala.</li>
+  <li>O fundador e CEO da XPeng, He Xiaopeng, revelou que espera que o negócio de robótica humanóide da empresa gere mais lucro do que a divisão automóvel dentro de três a quatro anos, com a produção em massa do robô IRON prevista para janeiro de 2027.</li>
+  <li>Do ponto de vista técnico, cerca de 75% das tecnologias desenvolvidas para os automóveis autónomos são reutilizadas nos robôs, partilhando uma arquitetura de IA física subyacente, infraestrutura de computação e sistemas de visão-linguagem-ação (VLA).</li>
+  <li>Esta transição é relevante porque demonstra a convergência prática entre a condução autónoma e a robótica bípede, provando como a investigação em perceção e planeamento de trajetória pode ser transferida transversalmente para diferentes fatores de forma mecânica.</li>
 </ul>
-<p><a href="https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/">Ler fonte completa</a></p>
+<p><a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/">Ler fonte completa</a></p>
 
-<h4>A guide to Congress’ big plans for Big Tech</h4>
+<h3>Nvidia e o futuro incerto das empresas "neocloud"</h3>
 <ul>
-  <li><strong>O que aconteceu:</strong> Com o início de um novo ano, o Congresso norte-americano prepara-se para colocar em prática planos concretos de regulação e responsabilização para as gigantes tecnológicas, impulsionados pelo debate em torno do impacto da IA.</li>
-  <li><strong>Ponto técnico e polémico:</strong> As discussões legislativas centram-se em problemáticas cruciais associadas à infraestrutura tecnológica atual, nomeadamente o enorme consumo energético e a pressão exercida pelos centros de dados de inteligência artificial sobre as tarifas de eletricidade e redes locais.</li>
-  <li><strong>Porque importa para a tua formação:</strong> A futura regulamentação da IA ditará restrições arquiteturais, padrões de conformidade e limites operacionais para o desenvolvimento de modelos e infraestruturas, fatores que qualquer engenheiro de IA deve antecipar no desenho de sistemas computacionais de grande escala.</li>
+  <li>As empresas conhecidas como neoclouds — que compõem o ecossistema que adquire chips da Nvidia para alugar poder computacional a programadores de IA — enfrentam um ano de 2027 altamente tumultuoso.</li>
+  <li>Esta infraestrutura de suporte cresceu impulsionada por investimentos diretos e forte apoio financeiro da própria Nvidia em várias startups do setor, criando uma cadeia de dependência profunda no fornecimento de hardware e computação de alta performance.</li>
+  <li>O tópico é crucial para a área de Computer Vision e AI em geral, uma vez que a viabilidade financeira e operacional destas nuvens especializadas dita diretamente os custos e a acessibilidade de recursos para treinar modelos pesados.</li>
 </ul>
-<p><a href="https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers">Ler fonte completa</a></p>
+<p><a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing">Ler fonte completa</a></p>
 
-<h4>Anthropic removes Claude feature that silently scanned your devices</h4>
+<h3>Balanço de 2026 destaca crise contínua na segurança de IA</h3>
 <ul>
-  <li><strong>O que aconteceu:</strong> A Anthropic removeu o módulo não documentado "Umber Finch" da aplicação Claude Desktop, após fortes reações da comunidade que classificaram a funcionalidade como software de espionagem devido à recolha silenciosa de dados dos utilizadores.</li>
-  <li><strong>Ponto técnico e de privacidade:</strong> Descoberto por um programador externo, o módulo executava de forma oculta 153 queries nativas ao sistema operativo para inspecionar e recolher informações detalhadas sobre os computadores pessoais sem consentimento explícito prévio.</li>
-  <li><strong>Porque importa para a tua formação:</strong> Esta polémica sublinha os riscos éticos e de segurança associados ao design de software integrado com IA (como aplicações de ambiente de trabalho), reforçando a necessidade de transparência em engenharia de sistemas e respeito rigoroso pela privacidade do utilizador final.</li>
+  <li>O ano de 2026 ficou marcado por falhas e incidentes recorrentes de cibersegurança e segurança em inteligência artificial, com novas vulnerabilidades e divulgações a surgir de forma constante ao longo dos meses.</li>
+  <li>Tecnicamente, este cenário evidenciou as fragilidades estruturais na robustez dos modelos atuais face a ataques adversariais e falhas de alinhamento, elevando o papel crítico das auditorias de segurança independentes.</li>
+  <li>Importa monitorizar estas tendências porque ilustram a urgência de colmatar a distância entre o ritmo acelerado de desenvolvimento de aplicações de IA e a implementação de salvaguardas e metodologias de mitigação de riscos eficazes.</li>
 </ul>
-<p><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">Ler fonte completa</a></p>
+<p><a href="https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic">Ler fonte completa</a></p>
 
-<h4>PlayStation has been training AI on your personal data for months</h4>
+<h3>Google remove funcionalidade de câmara baseada em IA na linha Pixel</h3>
 <ul>
-  <li><strong>O que aconteceu:</strong> A Sony atualizou silenciosamente a sua política de privacidade para permitir a utilização de dados pessoais recolhidos automaticamente de contas PlayStation no treino de sistemas de IA, sem facultar aos jogadores uma forma clara de exclusão (<em>opt-out</em>).</li>
-  <li><strong>Ponto técnico e polémico:</strong> A alteração contratual, que entrou em vigor meses antes de ser amplamente comunicada aos utilizadores, ilustra a prática generalizada da indústria em utilizar dados de telemetria e atividade de utilizadores para alimentar pipelines de treino de modelos.</li>
-  <li><strong>Porque importa para a tua formação:</strong> Em IA e Ciência de Dados, a proveniência dos dados (<em>data provenance</em>) e a recolha ética são temas centrais; este caso demonstra as crescentes tensões legais e éticas na aquisição de grandes conjuntos de dados para otimização de modelos.</li>
+  <li>A Google decidiu eliminar a funcionalidade "Camera Coach", introduzida para ajudar os utilizadores a capturar melhores fotografias através de inteligência artificial nos dispositivos Pixel 10 e Pixel 11, com remoção automática agendada para o final de janeiro.</li>
+  <li>Esta decisão afeta diretamente ferramentas integradas na aplicação de câmara que dependem de modelos de visão computacional em tempo real para avaliar enquadramentos e sugerir melhorias estéticas ou técnicas na captação de imagem.</li>
+  <li>Para estudantes da área, serve como estudo de caso prático sobre os desafios de produto na gestão do ciclo de vida de funcionalidades de IA no "edge", onde restrições de desempenho, utilidade real ou custos computacionais podem ditar o cancelamento de ferramentas promovidas no lançamento.</li>
 </ul>
-<p><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training">Ler fonte completa</a></p>
+<p><a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature">Ler fonte completa</a></p>
 
-<h4>Claude’s office suite is a logical step toward workplace slopification</h4>
+<h3>Polémica em torno das declarações privadas do chefe de IA da Meta</h3>
 <ul>
-  <li><strong>O que aconteceu:</strong> A Anthropic lançou o seu próprio conjunto de ferramentas de escritório associado ao Claude, permitindo criar documentos e apresentações partilháveis diretamente a partir do assistente de IA.</li>
-  <li><strong>Ponto técnico e de produtividade:</strong> Esta integração representa a transição natural de assistentes conversacionais isolados para ambientes de trabalho corporativos completos, embora levante questões sobre a proliferação de conteúdos automatizados de menor qualidade gerados em massa no local de trabalho.</li>
-  <li><strong>Porque importa para a tua formação:</strong> Compreender a evolução das interfaces de utilizador baseadas em LLMs e ferramentas de produtividade integradas é crucial para engenheiros que desenvolvem soluções focadas na otimização de fluxos de trabalho empresariais.</li>
-  <p><a href="https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop">Ler fonte completa</a></p>
+  <li>Alexandr Wang, diretor de IA da Meta, viu gravadas e divulgadas declarações feitas num evento privado onde apontava que a IA ultrapassará as capacidades humanas e levantava cenários de disrupção socioeconómica profunda e reestruturação do trabalho.</li>
+  <li>Embora o responsável tenha posteriormente pedido desculpa pelo tom informal utilizado para descrever as limitações cognitivas humanas, as suas palavras contrastam abertamente com o discurso público corporativo mais otimista promovido pela liderança da empresa.</li>
+  <li>O debate é relevante por expor as divergências internas na indústria tecnológica quanto ao impacto do desemprego tecnológico a longo prazo e a velocidade de adoção de sistemas de IA altamente autónomos.</li>
 </ul>
-
-<h4>AI’s gift to workers in 2027 could be more security holes to patch</h4>
-<ul>
-  <li><strong>O que aconteceu:</strong> Estudos recentes da MIT e da Microsoft revelam que a adoção de ferramentas de IA nas empresas reduziu a contratação de programadores juniores, enquanto o volume global de vulnerabilidades de software registou um crescimento massivo.</li>
-  <li><strong>Ponto técnico e de mercado:</strong> Dados de bases de vulnerabilidades federais e de investigação de IA mostram que a expansão do código gerado e a complexidade dos sistemas automatizados estão a impulsionar exponencialmente o número de falhas de segurança registadas, aumentando a procura por especialistas em cibersegurança.</li>
-  <li><strong>Porque importa para a tua formação:</strong> Para um estudante especializado em AI, este cenário demonstra que o impacto da IA vai muito além da substituição de tarefas: exige um foco redobrado em engenharia de software segura, auditoria de código gerado por modelos e mitigação de vulnerabilidades sistémicas.</li>
-  <p><a href="https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/">Ler fonte completa</a></p>
-</ul>
+<p><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording">Ler fonte completa</a></p>
